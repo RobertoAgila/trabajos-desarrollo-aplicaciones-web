@@ -5,6 +5,7 @@ import sys
 import time
 from urllib.request import urlopen
 from pathlib import Path
+from cargar_ejemplos import cargar
 
 ROOT = Path(__file__).resolve().parent
 MODULOS = [
@@ -25,17 +26,29 @@ def principal():
             procesos.append(proceso)
             print(f'Iniciando {nombre} en el puerto {puerto}…', flush=True)
         url = f"http://127.0.0.1:{entorno.get('PORT_FRONTEND', '5000')}"
-        for intento in range(45):
+        # Verificar que estén activos los cuatro procesos antes de agregar ejemplos.
+        destinos = [(f'http://127.0.0.1:{entorno.get(v, defecto)}/health', nombre)
+                    for nombre, _, v, defecto in MODULOS]
+        for intento in range(50):
             if any(p.poll() is not None for p in procesos):
-                raise RuntimeError('Uno de los microservicios se detuvo. Revise los mensajes de la consola.')
-            try:
-                with urlopen(url + '/health', timeout=0.7) as resultado:
-                    if resultado.status == 200:
-                        break
-            except Exception:
-                time.sleep(.2)
+                raise RuntimeError('Uno de los microservicios se detuvo. Revise la consola.')
+            listos = 0
+            for destino, _ in destinos:
+                try:
+                    with urlopen(destino, timeout=0.5) as resultado:
+                        listos += (resultado.status == 200)
+                except Exception:
+                    pass
+            if listos == len(destinos):
+                break
+            time.sleep(.2)
         else:
-            raise RuntimeError('La interfaz no pudo iniciarse.')
+            raise RuntimeError('No pudieron iniciarse los cuatro servidores.')
+
+        # Demostración: siempre usa las APIs REST para añadir solo ejemplos ausentes.
+        # Ajuste opcional: BIBLIOTECA_EJEMPLOS=0 para iniciar sin datos de ejemplo.
+        if entorno.get('BIBLIOTECA_EJEMPLOS', '1') != '0':
+            cargar(url)
         print('\n' + '=' * 64, flush=True)
         print(' BIBLIOTECA UTM - SISTEMA DE MICROSERVICIOS ACTIVO', flush=True)
         print(f' ABRA EN SU NAVEGADOR: {url}', flush=True)

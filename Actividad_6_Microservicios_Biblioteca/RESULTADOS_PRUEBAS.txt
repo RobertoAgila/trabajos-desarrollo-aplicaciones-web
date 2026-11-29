@@ -25,3 +25,35 @@
 
 RESULTADO FINAL: 24 verificaciones satisfactorias.
 
+
+---- NUEVA BATERIA DE DATOS DE EJEMPLO ----
+[EJEMPLOS] Nuevos: 6 usuarios, 7 libros, 6 préstamos y 2 devoluciones.
+[EJEMPLOS] Datos ficticios disponibles en la interfaz web.
+  OK: Ejemplos cargados por API HTTP.
+  OK: Seis usuarios de demostración.
+  OK: Siete libros ficticios.
+  OK: Seis préstamos históricos.
+  OK: Cuatro préstamos activos.
+  OK: Dos préstamos devueltos.
+  OK: Inventario disponible esperado: 11 ejemplares.
+  OK: Ejemplo de libro agotado.
+  OK: Lista de disponibles excluye el libro agotado.
+  OK: Usuario inexistente rechazado con HTTP 422.
+  OK: Libro inexistente rechazado con HTTP 422.
+  OK: Libro agotado rechazado con HTTP 409.
+[EJEMPLOS] Nuevos: 0 usuarios, 0 libros, 0 préstamos y 0 devoluciones.
+[EJEMPLOS] Datos ficticios disponibles en la interfaz web.
+  OK: Segunda carga sin duplicados.
+  OK: Totales estables tras cargar de nuevo.
+  OK: Permite registrar más usuarios.
+  OK: Permite registrar más libros.
+  OK: Préstamo nuevo tras validaciones HTTP.
+  OK: Reserva descuenta una copia del inventario.
+  OK: Devolución del préstamo de prueba.
+  OK: Disponibilidad restaurada con la devolución.
+  OK: BD y tabla separadas del microservicio usuarios.
+  OK: BD y tabla separadas del microservicio libros.
+  OK: BD y tabla separadas del microservicio prestamos.
+
+RESULTADO: 23 verificaciones adicionales superadas.
+

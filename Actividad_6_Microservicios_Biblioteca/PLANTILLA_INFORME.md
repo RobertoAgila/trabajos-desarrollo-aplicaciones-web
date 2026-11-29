@@ -61,6 +61,9 @@ La arquitectura de microservicios organiza una aplicación en servicios autónom
 
 ## 7. Pruebas y resultados
 
+**Casos precargados de demostración:** el script `cargar_ejemplos.py` crea, mediante las APIs de cada microservicio, seis usuarios ficticios, siete libros y seis préstamos (cuatro activos y dos devueltos). Incluye un libro agotado y permite demostrar validaciones HTTP 422 y 409. Consulte `EJEMPLOS_Y_CASOS_DE_PRUEBA.md`. Esos son **datos del proyecto**; solo describa como resultados observados los que verifique realmente ejecutándolo.
+
+
 | Caso | Resultado esperado | Resultado observado | Figura |
 |---|---|---|---|
 | Crear usuario | HTTP 201 | [Completar tras ejecutar] | [Figura __] |
@@ -79,7 +82,7 @@ La arquitectura de microservicios organiza una aplicación en servicios autónom
 
 ## 9. Enlace al repositorio compartido
 
-https://github.com/RobertoAgila/trabajos-desarrollo-aplicaciones-web-1
+https://github.com/RobertoAgila/trabajos-desarrollo-aplicaciones-web/tree/main/Actividad_6_Microservicios_Biblioteca
 
 [Confirmar que el directorio de la Actividad 6 esté efectivamente subido antes de entregar.]
 

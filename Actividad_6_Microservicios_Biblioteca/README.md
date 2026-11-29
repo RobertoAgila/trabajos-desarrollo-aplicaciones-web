@@ -2,7 +2,7 @@
 
 **Universidad Técnica de Manabí — Desarrollo de Aplicaciones Web — Unidad 3**
 
-Sistema funcional de **biblioteca** construido con **tres microservicios REST independientes**, una interfaz web y tres bases SQLite. Implementado con **Python y su biblioteca estándar**; no requiere instalar paquetes externos.
+Sistema funcional de **biblioteca** construido con **tres microservicios REST independientes**, una interfaz web y tres bases SQLite. Implementado con **Python y su biblioteca estándar**; no requiere instalar paquetes externos. Incluye **datos de demostración precargados automáticamente** (6 usuarios, 7 libros y 6 préstamos) y pruebas de casos correctos y de error.
 
 ## 1. Cómo ejecutar en Windows 10/11
 
@@ -27,6 +27,22 @@ Sistema funcional de **biblioteca** construido con **tres microservicios REST in
 6. Para detener los cuatro servidores, regrese a la consola y presione **Ctrl + C**.
 
 **Importante:** no cierre la consola mientras utiliza la aplicación. Las bases de datos se crean automáticamente en `datos/` durante el primer inicio; los datos permanecen después de cerrar y abrir de nuevo.
+
+### Datos de ejemplo automáticos
+
+La **primera vez que se inicia la aplicación** mediante `iniciar.py`, el proyecto incorpora mediante solicitudes **HTTP REST** los siguientes **datos ficticios**:
+
+- **6 usuarios** de demostración.
+- **7 libros** con sus existencias iniciales.
+- **6 préstamos**: 4 activos y 2 devueltos.
+- **Un libro agotado** para demostrar el rechazo de préstamos sin disponibilidad.
+
+**Contadores esperados en una instalación limpia:** 6 usuarios, 7 títulos, 11 ejemplares disponibles y 4 préstamos activos. El historial muestra 6 operaciones.
+
+Los registros de ejemplo son idempotentes: reiniciar el proyecto no crea duplicados, y se respetan datos añadidos manualmente. Para cargar los ejemplos en una versión antigua que ya se encuentre abierta, ejecute `CARGAR_EJEMPLOS_EN_WINDOWS.bat`. Los detalles completos están en `EJEMPLOS_Y_CASOS_DE_PRUEBA.md`.
+
+**No publique las bases `.db` en GitHub:** se generan localmente y `.gitignore` las excluye. Los ejemplos se reproducen desde el código.
+
 
 ## 2. Arquitectura y separación de responsabilidades
 
@@ -110,6 +126,9 @@ py tests/verificar.py
 
 En Windows también puede hacer doble clic en `VERIFICAR_EN_WINDOWS.bat`.
 
+Para comprobar **también los ejemplos precargados**, ejecute `VERIFICAR_TODO_EN_WINDOWS.bat`, que ejecuta la batería original de 24 comprobaciones y otra batería de **23 verificaciones adicionales**. Ambas usan bases temporales sin alterar los datos de la aplicación.
+
+
 Este comando inicia cuatro servidores de prueba en **otros puertos libres** y comprueba por HTTP: altas y consultas, duplicados, validación entre microservicios, préstamos, rechazo por falta de existencias, historial, devolución y **tres archivos SQLite independientes**. Usa bases temporales y **no modifica los datos personales de su aplicación**.
 
 ## 5. Evidencias sugeridas para el informe PDF
@@ -131,9 +150,9 @@ Este comando inicia cuatro servidores de prueba en **otros puertos libres** y co
 
 Repositorio observado en la evidencia de la actividad:
 
-https://github.com/RobertoAgila/trabajos-desarrollo-aplicaciones-web-1
+https://github.com/RobertoAgila/trabajos-desarrollo-aplicaciones-web/tree/main/Actividad_6_Microservicios_Biblioteca
 
-Se recomienda agregar esta aplicación como la carpeta `Actividad_6_Microservicios_Biblioteca/` dentro de dicho repositorio, sin borrar las actividades anteriores. No suba las bases de datos `.db`: están excluidas mediante `.gitignore`.
+La carpeta `Actividad_6_Microservicios_Biblioteca/` fue subida en este repositorio. Suba los cambios de esta versión sin borrar las actividades anteriores. No suba las bases de datos `.db`, que están excluidas mediante `.gitignore`.
 
 ## 7. Estructura del código
 
@@ -141,6 +160,10 @@ Se recomienda agregar esta aplicación como la carpeta `Actividad_6_Microservici
 Actividad_6_Microservicios_Biblioteca/
 ├── iniciar.py
 ├── README.md
+├── EJEMPLOS_Y_CASOS_DE_PRUEBA.md
+├── cargar_ejemplos.py
+├── CARGAR_EJEMPLOS_EN_WINDOWS.bat
+├── VERIFICAR_TODO_EN_WINDOWS.bat
 ├── PLANTILLA_INFORME.md
 ├── APORTES_DEL_GRUPO.md
 ├── .gitignore
@@ -159,7 +182,8 @@ Actividad_6_Microservicios_Biblioteca/
 │   ├── libros.sql
 │   └── prestamos.sql
 ├── tests/
-│   └── verificar.py
+│   ├── verificar.py
+│   └── verificar_ejemplos.py
 └── datos/
     └── .gitkeep
 ```
@@ -169,3 +193,9 @@ Actividad_6_Microservicios_Biblioteca/
 Es un proyecto **académico local**, no un sistema de biblioteca en producción. No incluye usuarios con contraseña, permisos empresariales ni transacciones distribuidas completamente tolerantes a fallos. Incorpora un mecanismo básico de compensación si una reserva se confirma pero falla el registro del préstamo. En un sistema real se deberían agregar autenticación, auditoría, pruebas de carga, reintentos y un patrón Saga u otro mecanismo más robusto de consistencia entre servicios.
 
 El material didáctico de la Unidad 3 destaca la autonomía de cada microservicio, la comunicación mediante API y la separación de datos. Esta implementación sigue esos principios utilizando el stack estándar de Python con SQLite.
+
+## 9. Publicación y actualización de GitHub
+
+La publicación del **código fuente** en GitHub permite revisar todos los archivos y cumplir la exigencia del repositorio de grupo, pero **GitHub Pages no ejecuta servidores Python**. Para utilizar la aplicación dinámica es necesario ejecutarla localmente como se explica en la sección 1 o desplegar sus cuatro procesos en un proveedor compatible.
+
+Para actualizar la versión del repositorio, conserve la carpeta `Actividad_6_Microservicios_Biblioteca` y reemplace los archivos de código existentes con los archivos de esta versión. Una actualización por Git/GitHub Desktop es más segura para reemplazar muchos archivos que la carga manual por la web. El archivo `APORTES_DEL_GRUPO.md` es una **plantilla**: complete exclusivamente las contribuciones reales de cada integrante antes de presentar el informe.
