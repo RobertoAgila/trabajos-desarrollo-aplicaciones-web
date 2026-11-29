@@ -1,0 +1,27 @@
+  OK: Servicio usuarios independiente.
+  OK: Servicio libros independiente.
+  OK: Servicio prestamos independiente.
+  OK: Frontend servido por HTTP.
+  OK: Consulta inicial de usuarios.
+  OK: Registro HTTP de usuario.
+  OK: No permite correos duplicados.
+  OK: Registro de libro con inventario independiente.
+  OK: Consulta exclusiva de libros disponibles.
+  OK: Rechaza préstamo porque Usuario no existe.
+  OK: Rechaza préstamo porque Libro no existe.
+  OK: Préstamo registrado tras validar 2 microservicios.
+  OK: Reserva descuenta disponibilidad del libro.
+  OK: No permite prestar el mismo ejemplar agotado.
+  OK: Historial almacenado en servicio Préstamos.
+  OK: Devolución actualiza el préstamo.
+  OK: Devolución restablece disponibilidad por API.
+  OK: Impide devolución duplicada.
+  OK: BD exclusiva usuarios.db creada.
+  OK: Tabla usuarios presente en BD propia.
+  OK: BD exclusiva libros.db creada.
+  OK: Tabla libros presente en BD propia.
+  OK: BD exclusiva prestamos.db creada.
+  OK: Tabla prestamos presente en BD propia.
+
+RESULTADO FINAL: 24 verificaciones satisfactorias.
+

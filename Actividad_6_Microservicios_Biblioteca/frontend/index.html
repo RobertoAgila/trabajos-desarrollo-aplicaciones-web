@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Biblioteca UTM | Microservicios</title>
+  <link rel="stylesheet" href="/estilos.css" />
+</head>
+<body>
+  <header class="barra">
+    <div class="contenedor encabezado">
+      <div class="identidad"><span class="logo">B</span><div><strong>Biblioteca <span>UTM</span></strong><small>Sistema de gestión · Arquitectura de microservicios</small></div></div>
+      <div class="indicador"><span class="pulso"></span> 3 microservicios REST + gateway</div>
+    </div>
+  </header>
+  <main class="contenedor">
+    <div class="presentacion"><div><p class="kicker">UNIDAD 3 · DESARROLLO DE APLICACIONES WEB</p><h1>Gestión de biblioteca</h1><p>Administra usuarios, libros y préstamos mediante tres servicios independientes que se comunican por APIs REST.</p></div><button id="actualizar" class="boton secundario" type="button">↻ Actualizar datos</button></div>
+    <div id="notificacion" class="aviso" role="status" aria-live="polite" hidden></div>
+    <section class="indicadores" aria-label="Resumen del sistema">
+      <article class="indicador-card"><span>Usuarios registrados</span><strong id="total-usuarios">—</strong><small>Microservicio 01</small></article>
+      <article class="indicador-card"><span>Títulos registrados</span><strong id="total-libros">—</strong><small>Microservicio 02</small></article>
+      <article class="indicador-card"><span>Ejemplares disponibles</span><strong id="total-disponibles">—</strong><small>Consulta en tiempo real</small></article>
+      <article class="indicador-card"><span>Préstamos activos</span><strong id="total-prestamos">—</strong><small>Microservicio 03</small></article>
+    </section>
+    <div class="secciones">
+      <section class="panel" aria-labelledby="titulo-usuarios">
+        <div class="panel-cabecera"><div><span class="etiqueta">SERVICIO 01</span><h2 id="titulo-usuarios">Usuarios</h2><p>Registra lectores y consulta sus datos.</p></div><span class="icono">👤</span></div>
+        <form id="form-usuario" class="formulario">
+          <label>Nombre completo<input name="nombre" required minlength="2" maxlength="100" placeholder="Ej.: Ana Torres" autocomplete="name" /></label>
+          <label>Correo electrónico<input name="correo" required type="email" maxlength="160" placeholder="ana@ejemplo.com" autocomplete="email" /></label>
+          <button class="boton primario" type="submit">+ Registrar usuario</button>
+        </form>
+        <h3>Usuarios registrados</h3><div class="tabla-wrap"><table><thead><tr><th>ID</th><th>Nombre</th><th>Correo</th></tr></thead><tbody id="lista-usuarios"><tr><td colspan="3" class="vacio">Cargando…</td></tr></tbody></table></div>
+      </section>
+      <section class="panel" aria-labelledby="titulo-libros">
+        <div class="panel-cabecera"><div><span class="etiqueta">SERVICIO 02</span><h2 id="titulo-libros">Libros</h2><p>Controla el inventario y la disponibilidad.</p></div><span class="icono">📚</span></div>
+        <form id="form-libro" class="formulario">
+          <label>Título del libro<input name="titulo" required minlength="2" maxlength="180" placeholder="Ej.: Programación en Python" /></label>
+          <div class="doble"><label>Autor<input name="autor" required minlength="2" maxlength="120" placeholder="Ej.: Autor Apellido" /></label><label>Ejemplares<input name="copias_totales" required min="1" max="999" type="number" value="1" /></label></div>
+          <button class="boton primario" type="submit">+ Registrar libro</button>
+        </form>
+        <h3>Catálogo de libros</h3><div class="tabla-wrap"><table><thead><tr><th>Libro / Autor</th><th>Disponibles</th><th>Estado</th></tr></thead><tbody id="lista-libros"><tr><td colspan="3" class="vacio">Cargando…</td></tr></tbody></table></div>
+      </section>
+      <section class="panel ancho" aria-labelledby="titulo-prestamos">
+        <div class="panel-cabecera"><div><span class="etiqueta">SERVICIO 03 · VALIDACIONES HTTP</span><h2 id="titulo-prestamos">Préstamos</h2><p>Antes de prestar, este microservicio consulta a Usuarios y Libros para verificar existencia y disponibilidad.</p></div><span class="icono">↗</span></div>
+        <form id="form-prestamo" class="formulario prestamo-form">
+          <label>Seleccionar usuario<select name="usuario_id" id="selector-usuario" required><option value="">Selecciona un usuario…</option></select></label>
+          <label>Libro disponible<select name="libro_id" id="selector-libro" required><option value="">Selecciona un libro…</option></select></label>
+          <button class="boton primario" type="submit">Registrar préstamo</button>
+        </form>
+        <div class="historial"><div><h3>Historial de préstamos</h3><p>El historial se almacena únicamente en la base de datos de Préstamos.</p></div></div>
+        <div class="tabla-wrap"><table><thead><tr><th>ID</th><th>Usuario</th><th>Libro</th><th>Fecha de préstamo</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="lista-prestamos"><tr><td colspan="6" class="vacio">Cargando…</td></tr></tbody></table></div>
+      </section>
+    </div>
+    <footer><span>UTM · Desarrollo de Aplicaciones Web · Actividad 6</span><span>Usuarios :5001 · Libros :5002 · Préstamos :5003 · Gateway :5000</span></footer>
+  </main>
+  <script src="/aplicacion.js" defer></script>
+</body>
+</html>
