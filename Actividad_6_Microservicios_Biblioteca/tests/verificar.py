@@ -1,5 +1,6 @@
 """Pruebas de integración: usan APIs HTTP reales, una BD temporal por microservicio."""
 import json
+from contextlib import closing
 import os
 import sqlite3
 import socket
@@ -100,7 +101,7 @@ def principal():
             for nombre in ['usuarios','libros','prestamos']:
                 archivo = Path(carpeta) / (nombre + '.db')
                 comprobar(archivo.exists(), f'BD exclusiva {nombre}.db creada.')
-                with sqlite3.connect(archivo) as db:
+                with closing(sqlite3.connect(archivo)) as db:
                     tablas = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
                     comprobar(nombre in tablas, f'Tabla {nombre} presente en BD propia.')
             print('\nRESULTADO FINAL: 24 verificaciones satisfactorias.\n')
@@ -113,6 +114,7 @@ def principal():
                     proceso.wait(timeout=5)
                 except subprocess.TimeoutExpired:
                     proceso.kill()
+                    proceso.wait(timeout=5)
 
 
 if __name__ == '__main__':

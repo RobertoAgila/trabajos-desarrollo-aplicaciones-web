@@ -1,5 +1,6 @@
 """Pruebas reales HTTP para la nueva carga de datos ficticios (sin tocar el usuario)."""
 import json
+from contextlib import closing
 import os
 import socket
 import sqlite3
@@ -132,7 +133,7 @@ def principal():
 
             for nombre in ('usuarios', 'libros', 'prestamos'):
                 archivo = Path(carpeta) / (nombre + '.db')
-                with sqlite3.connect(archivo) as db:
+                with closing(sqlite3.connect(archivo)) as db:
                     tablas = [t[0] for t in db.execute(
                         'SELECT name FROM sqlite_master WHERE type="table" AND name NOT LIKE "sqlite_%"')]
                 verificar(archivo.exists() and tablas == [nombre],
@@ -147,6 +148,7 @@ def principal():
                     proceso.wait(timeout=4)
                 except subprocess.TimeoutExpired:
                     proceso.kill()
+                    proceso.wait(timeout=5)
 
 
 if __name__ == '__main__':
